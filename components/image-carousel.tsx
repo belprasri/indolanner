@@ -42,12 +42,20 @@ export default function ImageCarousel() {
     <div className="relative">
       {/* Image Container */}
       <div className="relative w-full aspect-video bg-muted border-4 border-border rounded-lg overflow-hidden shadow-lg">
-        <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+        <Image
+          src={current.src}
+          alt={current.title}
+          fill
+          priority
+          className="object-cover"
+        />
+        {/* Overlay with text */}
+        <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
           <div className="text-center">
-            <div className="text-6xl mb-4 font-serif font-bold text-foreground">
+            <div className="text-6xl mb-4 font-serif font-bold text-white drop-shadow-lg">
               {current.title.split(' ')[0]}
             </div>
-            <p className="text-xl text-foreground/80">{current.description}</p>
+            <p className="text-xl text-white drop-shadow-md">{current.description}</p>
           </div>
         </div>
       </div>

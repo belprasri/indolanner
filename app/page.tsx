@@ -36,10 +36,13 @@ export default function Home() {
           <LandingScreen onNavigateToChat={() => setCurrentScreen('chat')} />
         )}
         {currentScreen === 'chat' && (
-          <ChatScreen onNavigateToTimeline={() => setCurrentScreen('timeline')} />
+          <ChatScreen 
+            onNavigateToTimeline={() => setCurrentScreen('timeline')} 
+            onBackToLanding={() => setCurrentScreen('landing')}
+          />
         )}
         {currentScreen === 'timeline' && (
-          <TimelineScreen />
+          <TimelineScreen onBackToChat={() => setCurrentScreen('chat')} />
         )}
       </main>
 

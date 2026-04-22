@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { ArrowLeft } from 'lucide-react'
 import TimelineCard from '../timeline-card'
 
 interface TimelineItem {
@@ -10,6 +11,7 @@ interface TimelineItem {
   activities: string[]
   travelTime: string
   isLoading?: boolean
+  image?: string
 }
 
 const TIMELINE_DATA: TimelineItem[] = [
@@ -23,6 +25,7 @@ const TIMELINE_DATA: TimelineItem[] = [
       'Evening visit to Chinatown street food stalls',
     ],
     travelTime: '12 hours flight',
+    image: '/destination-bangkok.jpg',
   },
   {
     id: '2',
@@ -34,6 +37,7 @@ const TIMELINE_DATA: TimelineItem[] = [
       'Night market dining experience',
     ],
     travelTime: 'Local transportation',
+    image: '/destination-bangkok.jpg',
   },
   {
     id: '3',
@@ -57,6 +61,7 @@ const TIMELINE_DATA: TimelineItem[] = [
       'Dinner at Michelin-starred restaurant',
     ],
     travelTime: 'Local transportation',
+    image: '/destination-tokyo.jpg',
   },
   {
     id: '5',
@@ -68,10 +73,15 @@ const TIMELINE_DATA: TimelineItem[] = [
       'Night exploration of food districts',
     ],
     travelTime: 'Tokyo Metro',
+    image: '/destination-tokyo.jpg',
   },
 ]
 
-export default function TimelineScreen() {
+interface TimelineScreenProps {
+  onBackToChat?: () => void
+}
+
+export default function TimelineScreen({ onBackToChat }: TimelineScreenProps = {}) {
   const [items, setItems] = useState<TimelineItem[]>(TIMELINE_DATA)
 
   const handleRegenerate = (id: string) => {
@@ -91,15 +101,32 @@ export default function TimelineScreen() {
   }
 
   return (
-    <div className="w-full h-full overflow-y-auto bg-background">
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h2 className="text-4xl font-bold mb-2 font-serif">Your Culinary Journey</h2>
-          <p className="text-lg text-muted-foreground">
-            A 5-day adventure through Asia&apos;s best food destinations
-          </p>
+    <div className="w-full h-full overflow-y-auto bg-background flex flex-col">
+      {/* Top Navigation */}
+      <div className="border-b-4 border-border bg-background px-4 py-4 flex-shrink-0">
+        <div className="max-w-4xl mx-auto flex items-center">
+          {onBackToChat && (
+            <button
+              onClick={onBackToChat}
+              className="p-2 border-4 border-border rounded-lg bg-secondary text-secondary-foreground hover:shadow-md transition-shadow font-bold flex items-center gap-2"
+              aria-label="Go back to chat"
+            >
+              <ArrowLeft size={20} />
+              Back
+            </button>
+          )}
         </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-4xl mx-auto px-4 py-8">
+          {/* Header */}
+          <div className="mb-8">
+            <h2 className="text-4xl font-bold mb-2 font-serif">Your Culinary Journey</h2>
+            <p className="text-lg text-muted-foreground">
+              A 5-day adventure through Asia&apos;s best food destinations
+            </p>
+          </div>
 
         {/* Timeline */}
         <div className="relative">
@@ -134,6 +161,7 @@ export default function TimelineScreen() {
           <button className="px-6 py-3 bg-accent-foreground text-accent font-bold border-4 border-accent-foreground rounded-lg hover:shadow-md transition-shadow">
             Export & Share
           </button>
+        </div>
         </div>
       </div>
     </div>

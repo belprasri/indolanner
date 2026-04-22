@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { Send } from 'lucide-react'
+import { Send, ArrowLeft } from 'lucide-react'
 import ChatBubble from '../chat-bubble'
 
 interface Message {
@@ -13,6 +13,7 @@ interface Message {
 
 interface ChatScreenProps {
   onNavigateToTimeline: () => void
+  onBackToLanding?: () => void
 }
 
 const INITIAL_MESSAGES: Message[] = [
@@ -24,7 +25,7 @@ const INITIAL_MESSAGES: Message[] = [
   },
 ]
 
-export default function ChatScreen({ onNavigateToTimeline }: ChatScreenProps) {
+export default function ChatScreen({ onNavigateToTimeline, onBackToLanding }: ChatScreenProps) {
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES)
   const [inputValue, setInputValue] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -81,6 +82,22 @@ export default function ChatScreen({ onNavigateToTimeline }: ChatScreenProps) {
 
   return (
     <div className="w-full h-full flex flex-col bg-background">
+      {/* Header */}
+      <div className="border-b-4 border-border bg-background px-4 py-4">
+        <div className="max-w-6xl mx-auto flex items-center">
+          {onBackToLanding && (
+            <button
+              onClick={onBackToLanding}
+              className="p-2 border-4 border-border rounded-lg bg-secondary text-secondary-foreground hover:shadow-md transition-shadow font-bold flex items-center gap-2"
+              aria-label="Go back to landing"
+            >
+              <ArrowLeft size={20} />
+              Back
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Messages Container */}
       <div className="flex-1 overflow-y-auto px-4 py-6 space-y-4 max-w-6xl mx-auto w-full">
         {messages.map((message) => (
