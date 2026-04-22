@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import Navbar from '@/components/navbar'
+import ChatbotFAB from '@/components/chatbot-fab'
 import HomeScreen from '@/components/screens/home-screen'
 import CityDashboard from '@/components/screens/city-dashboard'
 import NewsReviews from '@/components/screens/news-reviews'
@@ -55,6 +56,9 @@ export default function Home() {
 
       {/* Bottom Navigation */}
       <Navbar currentScreen={currentScreen} onScreenChange={setCurrentScreen} />
+
+      {/* Chatbot FAB */}
+      <ChatbotFAB />
     </div>
   )
 }
