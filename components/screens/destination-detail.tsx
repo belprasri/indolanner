@@ -1,7 +1,9 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, MapPin, Clock, Users, DollarSign, Camera } from 'lucide-react'
+import { ArrowLeft, MapPin, Clock, Users, DollarSign, Camera, MessageSquare } from 'lucide-react'
+import ReviewModal from '../review-modal'
 
 interface DestinationDetailProps {
   destination: string
@@ -117,7 +119,14 @@ const DESTINATION_DETAILS: Record<string, any> = {
 }
 
 export default function DestinationDetail({ destination, onBack }: DestinationDetailProps) {
+  const [reviewModalOpen, setReviewModalOpen] = useState(false)
+  const [reviews, setReviews] = useState<Array<{ rating: number; comment: string }>>([])
+  
   const detail = DESTINATION_DETAILS[destination]
+
+  const handleReviewSubmit = (review: { rating: number; comment: string }) => {
+    setReviews([review, ...reviews])
+  }
 
   if (!detail) {
     return (
@@ -241,14 +250,52 @@ export default function DestinationDetail({ destination, onBack }: DestinationDe
                 </div>
               </div>
 
-              {/* CTA Button */}
-              <button className="w-full px-6 py-4 bg-primary text-primary-foreground border-4 border-primary rounded-lg font-bold text-lg hover:shadow-md transition-shadow">
+              {/* Review Button */}
+              <button 
+                onClick={() => setReviewModalOpen(true)}
+                className="w-full px-6 py-4 bg-primary text-primary-foreground border-4 border-border rounded-lg font-bold text-lg hover:shadow-md transition-shadow flex items-center justify-center gap-2 mb-4"
+                style={{
+                  boxShadow: '4px 4px 0px 0px #000'
+                }}
+              >
+                <MessageSquare size={20} />
+                Tulis Review
+              </button>
+
+              {/* Plan Button */}
+              <button className="w-full px-6 py-4 bg-secondary text-secondary-foreground border-4 border-border rounded-lg font-bold text-lg hover:shadow-md transition-shadow">
                 Rencanakan Perjalanan
               </button>
             </div>
           </div>
         </div>
+
+        {/* Reviews Section */}
+        {reviews.length > 0 && (
+          <div className="mt-12 bg-card border-4 border-border rounded-lg p-6">
+            <h3 className="text-2xl font-bold font-serif mb-6">Review Terbaru</h3>
+            <div className="space-y-4">
+              {reviews.map((review, idx) => (
+                <div key={idx} className="border-l-4 border-primary pl-4 py-2">
+                  <div className="flex items-center gap-2 mb-2">
+                    {'⭐'.repeat(review.rating)}
+                    <span className="text-sm font-bold text-foreground/70">({review.rating}/5)</span>
+                  </div>
+                  <p className="text-foreground/80">{review.comment}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Review Modal */}
+      <ReviewModal
+        isOpen={reviewModalOpen}
+        destinationName={detail.name}
+        onClose={() => setReviewModalOpen(false)}
+        onSubmit={handleReviewSubmit}
+      />
     </div>
   )
 }
