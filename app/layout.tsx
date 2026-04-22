@@ -11,8 +11,8 @@ const _spaceMono = V0_Font_Space_Mono({ subsets: ['latin'], weight: ["400","700"
 const _sourceSerif_4 = V0_Font_Source_Serif_4({ subsets: ['latin'], weight: ["200","300","400","500","600","700","800","900"] })
 
 export const metadata: Metadata = {
-  title: 'SHARP - Culinary Travel AI',
-  description: 'Discover incredible culinary destinations and create personalized food travel itineraries with AI',
+  title: 'Indo Lanner - Indonesia Travel Guide',
+  description: 'Discover Indonesia\'s most beautiful destinations, city guides, tourism news, and AI-powered travel recommendations',
   generator: 'v0.app',
   icons: {
     icon: [
